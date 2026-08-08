@@ -1,0 +1,36 @@
+from telegram import ReplyKeyboardMarkup
+from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
+
+TOKEN = "8698029937:AAEvtxp4ppnrbX_6rzPj9SEz5rpumQvxl3Q"
+
+def start(update, context):
+    keyboard = [
+        ["الزر الأول", "الزر الثاني"],
+        ["الزر الثالث", "الزر الرابع"]
+    ]
+    reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+    update.message.reply_text("اختر زر:", reply_markup=reply_markup)
+
+def handle_message(update, context):
+    text = update.message.text
+    if text == "الزر الأول":
+        update.message.reply_text("انت ضغطت الزر الأول ✅")
+    elif text == "الزر الثاني":
+        update.message.reply_text("انت ضغطت الزر الثاني ✅")
+    elif text == "الزر الثالث":
+        update.message.reply_text("انت ضغطت الزر الثالث ✅")
+    elif text == "الزر الرابع":
+        update.message.reply_text("انت ضغطت الزر الرابع ✅")
+    else:
+        update.message.reply_text("ما فهمت اختيارك 🤔")
+
+def main():
+    updater = Updater(TOKEN, use_context=True)
+    dp = updater.dispatcher
+    dp.add_handler(CommandHandler("start", start))
+    dp.add_handler(MessageHandler(Filters.text & ~Filters.command, handle_message))
+    updater.start_polling()
+    updater.idle()
+
+if __name__ == '__main__':
+    main()
